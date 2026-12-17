@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>我要當志工｜狗等了</title>
+    <link href="style.css?v=20261217b" rel="stylesheet" />
+    <link href="motion.css?v=20261217b" rel="stylesheet" />
+    <script src="motion.js?v=20261217b"></script>
+    <link href="volunteer.css?v=20261217b" rel="stylesheet" />
+    <script defer="" src="volunteer.js?v=20261217b"></script>
+  </head>
+  <body class="volunteer-page">
+    <header class="header">
+      <a aria-label="狗等了首頁" class="brand" href="index.html">
+        <img alt="狗等了" src="assets/logo.webp" />
+      </a>
+      <nav aria-label="主選單" id="main-nav">
+        <a href="dogs.html"> 認識狗狗 </a>
+        <a aria-current="page" href="volunteer.html"> 我要當志工 </a>
+        <a data-tail="adoption" href="adoption.html"> 領養資訊 </a>
+        <a href="afterhome.html"> 回家後 </a>
+      </nav>
+      <button aria-controls="main-nav" aria-expanded="false" aria-label="開啟選單" class="nav-toggle" type="button"><i></i><i></i><i></i></button>
+    </header>
+    <main>
+      <!-- 黃色線背景在這個區塊裡，「志工日常工作」一定在線的下方 -->
+      <div class="hero-zone">
+      <section class="volunteer-hero">
+        <div class="hero-copy">
+          <h1>
+            我要當
+            <span> 志工 </span>
+          </h1>
+          <p>你的一點時間，變成牠開心的一天。</p>
+          <a class="hero-book" href="#booking">預約志工 →</a>
+        </div>
+        <div class="volunteer-dog dog">
+          <img class="volunteer-hero-image" src="assets/volunteer-hero.webp"
+            alt="咬著紅色牽繩、期待陪伴的可愛狗狗" fetchpriority="high" width="800" height="800" />
+        </div>
+      </section>
+      </div>
+      <section aria-labelledby="tasks-title" class="tasks">
+        <h2 class="section-title" id="tasks-title">志工日常工作</h2>
+        <article class="task">
+          <div class="task-photo">
+            <span class="task-number"> 01 </span>
+            <img loading="lazy" decoding="async"
+              alt="陪狗狗散步"
+              class="work-photo"
+              src="assets/volunteer-walk.webp"
+            />
+            <img loading="lazy" decoding="async"
+              alt=""
+              aria-hidden="true"
+              class="decoration flowers"
+              src="assets/flowers.webp"
+            />
+          </div>
+          <div class="task-copy">
+            <h3>陪狗狗散步</h3>
+            <ul>
+              <li>戶外散步</li>
+              <li>互動陪伴</li>
+              <li>觀察與拍照</li>
+            </ul>
+          </div>
+        </article>
+        <article class="task">
+          <div class="task-photo">
+            <span class="task-number"> 02 </span>
+            <img loading="lazy" decoding="async"
+              alt="幫狗狗洗澡"
+              class="work-photo"
+              src="assets/volunteer-bath.webp"
+            />
+            <img loading="lazy" decoding="async"
+              alt=""
+              aria-hidden="true"
+              class="decoration shower"
+              src="assets/shower.webp"
+            />
+            <img loading="lazy" decoding="async"
+              alt=""
+              aria-hidden="true"
+              class="decoration broom"
+              src="assets/broom.webp"
+            />
+          </div>
+          <div class="task-copy">
+            <h3>幫狗狗洗澡</h3>
+            <ul>
+              <li>洗澡與吹毛</li>
+              <li>簡單梳理</li>
+              <li>工作人員先示範</li>
+            </ul>
+          </div>
+        </article>
+        <article class="task">
+          <div class="task-photo">
+            <span class="task-number"> 03 </span>
+            <img loading="lazy" decoding="async"
+              alt="環境整理"
+              class="work-photo"
+              src="assets/volunteer-clean.webp"
+            />
+            <img loading="lazy" decoding="async"
+              alt=""
+              aria-hidden="true"
+              class="decoration bowl"
+              src="assets/bowl.webp"
+            />
+            <img loading="lazy" decoding="async"
+              alt=""
+              aria-hidden="true"
+              class="decoration food-bag"
+              src="assets/food-bag.webp"
+            />
+          </div>
+          <div class="task-copy">
+            <h3>環境整理</h3>
+            <ul>
+              <li>整理休息空間</li>
+              <li>清洗水盆用品</li>
+              <li>協助準備飼料</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+      <section aria-label="志工報名" class="booking" id="booking">
+        <button
+          aria-controls="booking-panel"
+          aria-expanded="false"
+          id="booking-toggle"
+        >
+          預約志工時間
+          <span aria-hidden="true"> ＋ </span>
+        </button>
+        <p class="booking-hint">選一天，來陪牠散步吧。</p>
+        <div hidden="" id="booking-panel">
+          <h2>預約志工時間</h2>
+          <p>報名表尚未開放，服務時間與集合地點將於開放報名時公告。</p>
+        </div>
+      </section>
+      <section aria-labelledby="prepare-title" class="preparation">
+        <h2 id="prepare-title">參加前，先了解</h2>
+        <div class="preparation-grid">
+          <article class="preparation-card">
+            <span class="note-number"> 01 </span>
+            <h3>誰可以參加</h3>
+            <ul>
+              <li>喜歡狗狗</li>
+              <li>尊重狗狗的個性</li>
+              <li>不需要志工經驗</li>
+            </ul>
+          </article>
+          <article class="preparation-card">
+            <span class="note-number"> 02 </span>
+            <h3>出發前準備</h3>
+            <ul>
+              <li>方便活動的衣物鞋子</li>
+              <li>自備飲用水</li>
+              <li>防曬及防蚊用品</li>
+            </ul>
+          </article>
+          <article class="preparation-card">
+            <span class="note-number"> 03 </span>
+            <h3>現場配合</h3>
+            <ul>
+              <li>先聽取說明，再行動</li>
+              <li>依狗狗狀況安排</li>
+              <li>使用物品後歸位</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note">實際參加規定依現場公告為準。</p>
+      </section>
+      <!-- 黃色背景區：常見問題固定在這裡面，可收合與展開 -->
+      <div class="zone-yellow">
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">
+            <button aria-controls="faq-panel" aria-expanded="true" class="faq-toggle" id="faq-toggle" type="button">
+              常見問題
+              <span aria-hidden="true"> − </span>
+            </button>
+          </h2>
+          <div class="faq-panel" id="faq-panel">
+            <div class="faq-content">
+              <article class="faq-item">
+                <h3>沒有志工經驗，也可以參加嗎？</h3>
+                <p>可以，不需要志工經驗；請先聽取說明，再依工作人員指引行動。</p>
+              </article>
+              <article class="faq-item">
+                <h3>出發前要準備什麼？</h3>
+                <p>穿著方便活動的衣物鞋子，自備飲用水、防曬及防蚊用品。</p>
+              </article>
+              <article class="faq-item">
+                <h3>可以自行挑選要陪伴的狗狗嗎？</h3>
+                <p>現場依狗狗狀況安排，請尊重牠們的個性並配合人員指導。</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- 粉橘色背景區：一起留下的日子 -->
+      <section aria-labelledby="memories-title" class="memories zone-peach">
+        <h2 id="memories-title">
+          一起留下的日子
+          <span aria-hidden="true"> ♡ </span>
+        </h2>
+        <div class="carousel">
+          <button
+            aria-label="上一張活動照片"
+            class="carousel-arrow prev"
+            id="memory-prev"
+          >
+            ←
+          </button>
+          <div
+            aria-label="活動照片，可左右捲動"
+            class="memory-track"
+            id="memory-track"
+            tabindex="0"
+          >
+            <figure class="memory-card">
+              <img loading="lazy" decoding="async"
+                alt="志工與黑狗互動的示意照片"
+                src="assets/volunteer-memory.webp"
+              />
+              <figcaption>
+                陪伴的日常
+                <span> 01 </span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img loading="lazy" decoding="async"
+                alt="志工與黑狗互動的示意照片"
+                src="assets/volunteer-memory.webp"
+              />
+              <figcaption>
+                陪伴的日常
+                <span> 02 </span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img loading="lazy" decoding="async"
+                alt="志工與黑狗互動的示意照片"
+                src="assets/volunteer-memory.webp"
+              />
+              <figcaption>
+                陪伴的日常
+                <span> 03 </span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img loading="lazy" decoding="async"
+                alt="志工與黑狗互動的示意照片"
+                src="assets/volunteer-memory.webp"
+              />
+              <figcaption>
+                陪伴的日常
+                <span> 04 </span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img loading="lazy" decoding="async"
+                alt="志工與黑狗互動的示意照片"
+                src="assets/volunteer-memory.webp"
+              />
+              <figcaption>
+                陪伴的日常
+                <span> 05 </span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card">
+              <img loading="lazy" decoding="async"
+                alt="志工與黑狗互動的示意照片"
+                src="assets/volunteer-memory.webp"
+              />
+              <figcaption>
+                陪伴的日常
+                <span> 06 </span>
+              </figcaption>
+            </figure>
+          </div>
+          <button
+            aria-label="下一張活動照片"
+            class="carousel-arrow next"
+            id="memory-next"
+          >
+            →
+          </button>
+        </div>
+        <p class="memory-caption"></p>
+      </section>
+    </main>
+    <footer>
+      <div class="contact-heading" style="background: transparent">
+        <span class="english"> CONTACT </span>
+        <span> 聯絡我們 </span>
+      </div>
+      <img loading="lazy" decoding="async"
+        alt="鑽進洞裡的可愛狗狗"
+        class="footer-dog"
+        src="assets/footer-dog.webp"
+      />
+      <div aria-label="社群聯絡方式" class="socials">
+        <button data-page="Facebook 連結">ⓕ Facebook</button>
+        <button data-page="Instagram 連結">◎ Instagram</button>
+        <button data-page="LINE 連結">LINE</button>
+        <button data-page="Email 地址">✉ Email</button>
+      </div>
+    </footer>
+    <dialog id="notice">
+      <p id="notice-text"></p>
+      <button id="close-notice">知道了</button>
+    </dialog>
+  </body>
+</html>

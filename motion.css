@@ -1,0 +1,703 @@
+/* =====================================================
+   狗等了｜共用動態效果
+   對應腳本：motion.js
+   目錄
+   1. 圖層順序（z-index 一覽）
+   2. 換頁轉場
+   3. 捲動浮現
+   4. 手繪愛心
+   5. 認識狗狗：資料夾卡片
+   6. 認識狗狗：點擊放大與翻面
+   7. 領養表單：骨頭掉落
+   8. 導覽列：電腦、平板與漢堡選單
+   9. 滑鼠軌跡
+   10. 減少動態效果
+   ===================================================== */
+
+/* ===== 1. 圖層順序 =====
+   header 10050 要高於放大的卡片（10000），
+   換頁遮罩 10100 最高，才能完整蓋住畫面。 */
+:root {
+  --z-trail: 9000;
+  --z-zoom: 10000;
+  --z-header: 10050;
+  --z-transition: 10100;
+  --z-heart: 10200;
+}
+
+/* ===== 2. 換頁轉場 ===== */
+
+/* 新頁解析期間先蓋好背景，避免遮罩淡入時露出頁面 */
+html.arr {
+  background: #fbf1d9;
+}
+
+html.arr::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-transition);
+  background: #fbf1d9;
+}
+
+#tx {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-transition);
+  background: #fbf1d9;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.4s;
+}
+
+#tx.on {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* 狗狗在同一頁完成整段移動，再切換至新頁 */
+/* 狗狗圖片已裁掉四周留白（原圖 2721px 寬，只保留狗狗那 1360px），
+   所以寬度與底部位置要依比例換算，畫面上的大小和位置和原本一樣 */
+#tx img {
+  --w: min(70vmin, 520px); /* 原本整張圖的寬度 */
+  position: absolute;
+  bottom: calc(14% + var(--w) * 0.1646);
+  left: 0;
+  width: calc(var(--w) * 0.4998);
+  height: auto;
+  translate: -110% 0;
+}
+
+#tx img.r1 {
+  animation: transition-run var(--travel-duration, 2640ms) linear forwards;
+}
+
+@keyframes transition-run {
+  from {
+    translate: -110% 0;
+  }
+  to {
+    translate: calc(100vw + 100%) 0;
+  }
+}
+
+/* ===== 3. 捲動浮現 =====
+   用 translate / scale 屬性，不會蓋掉元素原本的 transform */
+.rv {
+  opacity: 0;
+  transition:
+    opacity 0.7s ease var(--d, 0s),
+    translate 0.8s cubic-bezier(0.2, 1.2, 0.4, 1) var(--d, 0s),
+    scale 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s);
+}
+
+.rv-l { translate: -60px 0; }
+.rv-r { translate: 60px 0; }
+.rv-u { translate: 0 30px; }
+.rv-p { scale: 0.55; }
+.rv-f { translate: 0 45%; }
+
+.rv.in {
+  opacity: 1;
+  translate: none;
+  scale: none;
+}
+
+/* ===== 4. 手繪愛心 ===== */
+.heart {
+  position: fixed;
+  z-index: var(--z-heart);
+  margin: -15px 0 0 -15px;
+  pointer-events: none;
+  filter: drop-shadow(2px 3px 0 rgba(58, 32, 19, 0.18));
+  animation: heart-up 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+.heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: heart-sway 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes heart-up {
+  0% { scale: 0; opacity: 0; }
+  15% { scale: 1.25; opacity: 1; }
+  30% { scale: 1; }
+  100% {
+    translate: var(--x) var(--y);
+    rotate: var(--rot);
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes heart-sway {
+  from { rotate: -8deg; }
+  to { rotate: 8deg; }
+}
+
+/* 愛心周圍的放射短線 */
+.dash {
+  position: fixed;
+  z-index: var(--z-heart);
+  width: 4px;
+  height: 14px;
+  border-radius: 3px;
+  background: #3a2013;
+  pointer-events: none;
+  animation: dash-out 0.55s ease-out forwards;
+}
+
+@keyframes dash-out {
+  from { transform: rotate(var(--a)) translateY(-10px); }
+  to { transform: rotate(var(--a)) translateY(-46px); opacity: 0; }
+}
+
+/* ===== 5. 認識狗狗：資料夾卡片 =====
+   以卡片寬度（cqw）作為文字縮放依據，
+   複製到放大卡片的正面時也會依自身寬度縮放。 */
+.dcard,
+.zfront {
+  container-type: inline-size;
+}
+
+.dcard {
+  position: relative;
+  z-index: 0;
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+  animation: card-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 0.08s) both;
+}
+
+@keyframes card-pop {
+  from { opacity: 0; translate: 0 30px; scale: 0.8; }
+}
+
+/* 滑鼠移入或鍵盤選中時，整張卡片移到最前 */
+.dcard:hover,
+.dcard:focus-within {
+  z-index: 10;
+}
+
+/* 上半部允許照片抽出，下半部限制在卡片範圍內 */
+.photo-slot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(-50% -50% 0 -50%);
+}
+
+/* 照片：滑過時往右傾斜並向上抽出 */
+.ph {
+  position: absolute;
+  inset: 0 0 26px;
+  padding: 9px;
+  border-radius: 34px;
+  background: #fff;
+  transform-origin: center bottom;
+  transition:
+    rotate 0.45s ease,
+    translate 0.45s ease,
+    scale 0.45s ease;
+}
+
+.ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  object-fit: cover;
+}
+
+.dcard:hover .ph,
+.dcard:focus-visible .ph {
+  rotate: 13deg;
+  translate: 0 -16%;
+}
+
+/* 毛玻璃資料夾資訊條：滑過時不動 */
+.fbar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 52%;
+  box-sizing: border-box;
+}
+
+.fbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("assets/folder-bar.webp") 0 0 / 100% 100% no-repeat;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.fbar > * {
+  z-index: 1;
+}
+
+.fbar h3 {
+  position: absolute;
+  left: 9%;
+  top: 7%;
+  margin: 0;
+  font-size: 11cqw;
+  line-height: 1.2;
+}
+
+.fbar p {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 51%;
+  margin: 0;
+  font-size: 6.5cqw;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.fbar .tags {
+  position: absolute;
+  left: 6%;
+  right: 20%;
+  bottom: 9%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3cqw;
+  padding: 0;
+}
+
+.fbar .tags span {
+  padding: 1.5cqw 4cqw;
+  border-radius: 99px;
+  font-size: 5.5cqw;
+  line-height: 1.4;
+}
+
+/* 右下角黑色箭頭 */
+.go {
+  position: absolute;
+  right: 2%;
+  bottom: 3%;
+  width: 13cqw;
+  height: 13cqw;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #222;
+  color: #fff;
+  font-size: 8cqw;
+  transition: rotate 0.4s;
+}
+
+.dcard:hover .go {
+  rotate: 45deg;
+}
+
+/* ===== 6. 認識狗狗：點擊放大與翻面 ===== */
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-zoom);
+}
+
+.zshade {
+  position: absolute;
+  inset: 0;
+  background: rgba(58, 32, 19, 0.5);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.zoom.open .zshade {
+  opacity: 1;
+}
+
+.zcard {
+  position: fixed;
+  perspective: 1200px;
+  transition:
+    left 0.8s cubic-bezier(0.3, 1.2, 0.4, 1),
+    top 0.8s cubic-bezier(0.3, 1.2, 0.4, 1),
+    width 0.8s cubic-bezier(0.3, 1.2, 0.4, 1),
+    height 0.8s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+.zflip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 1.3, 0.5, 1);
+}
+
+.zoom.open .zflip {
+  transform: rotateY(180deg);
+}
+
+.zface {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* iPhone Safari：有毛玻璃（backdrop-filter）等效果的子元素會無視父層的 backface-visibility，
+   翻到背面時正面的字會鏡像透出來。所以每個子元素都各自設定，並在翻到一半時把正面藏起來。 */
+.zfront *,
+.zback * {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.zfront {
+  transition: visibility 0s 0.4s;
+}
+
+.zoom.open .zfront {
+  visibility: hidden;
+}
+
+/* 翻面前的圖層不攔截點擊，翻完才能按 */
+.zfront,
+.zback {
+  pointer-events: none;
+}
+
+.zoom.open .zback {
+  pointer-events: auto;
+}
+
+/* 背面：以 card-back.webp 當底圖，文字依卡片寬度縮放 */
+.zback {
+  container-type: size;
+  background: url("assets/card-back.webp") 0 0 / 100% 100% no-repeat;
+  color: #6b3410;
+  font-weight: 900;
+  transform: rotateY(180deg);
+}
+
+.zback > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* 名稱與領養狀態 */
+.zn {
+  left: 10%;
+  top: 5%;
+  max-width: 42%;
+  font-size: 7.6cqw;
+  line-height: 1.2;
+}
+
+.zs {
+  right: 12%;
+  top: 5%;
+  font-size: 5cqw;
+}
+
+.zs.matching {
+  color: #2f6fb8;
+}
+
+.zph {
+  left: 14.5%;
+  top: 14.8%;
+  width: 71%;
+  height: 34.4%;
+  border-radius: 4cqw;
+  overflow: hidden;
+}
+
+.zph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 年齡、性別、體型 */
+.zm {
+  left: 13%;
+  right: 13%;
+  top: 51%;
+  font-size: 4.6cqw;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 特性、相處 */
+.zl {
+  left: 13%;
+  right: 13%;
+  display: flex;
+  align-items: flex-start;
+  font-size: 3.5cqw;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.zl b {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.zl1 {
+  top: 58%;
+}
+
+.zl2 {
+  top: 68%;
+  padding-top: 2cqw;
+  border-top: 0.5cqw solid #f3d36e;
+}
+
+/* 提示文字 */
+.zt {
+  left: 13%;
+  right: 13%;
+  top: 80%;
+  height: 5.8%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 0 2%;
+  border-radius: 99px;
+  background: #f2be52;
+  font-size: 2.7cqw;
+  text-align: center;
+}
+
+/* 「我要領養牠」：長圓形放在文字後面，滑過變橘色 */
+.zadopt {
+  left: 27%;
+  top: 89%;
+  z-index: 5;
+  width: 46%;
+  height: 6%;
+  display: grid;
+  place-items: center;
+  color: #ff6a13;
+  font-size: 4cqw;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.zadopt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0.5cqw solid #ff6a13;
+  border-radius: 99px;
+  background: #ffe39a;
+  pointer-events: none;
+  transition: background 0.25s;
+}
+
+.zadopt span {
+  position: relative;
+  pointer-events: none;
+  transition: color 0.25s;
+}
+
+.zadopt:hover::before,
+.zadopt:focus-visible::before {
+  background: #ff6a13;
+}
+
+.zadopt:hover span,
+.zadopt:focus-visible span {
+  color: #fff;
+}
+
+/* 編號 */
+.zno {
+  right: 8%;
+  top: 92%;
+  font-size: 3.8cqw;
+  pointer-events: none;
+}
+
+.zx {
+  top: 2.2%;
+  right: 3%;
+  z-index: 2;
+  width: 8cqw;
+  height: 8cqw;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  color: #6b3410;
+  font-size: 6cqw;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ===== 7. 領養表單：骨頭掉落 ===== */
+.bones {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bone {
+  position: absolute;
+  top: -120px;
+  aspect-ratio: 5 / 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Cg fill='%233a2013' stroke='%233a2013' stroke-width='6' stroke-linejoin='round'%3E%3Crect x='20' y='14' width='60' height='12' rx='6'/%3E%3Ccircle cx='18' cy='12' r='9'/%3E%3Ccircle cx='18' cy='28' r='9'/%3E%3Ccircle cx='82' cy='12' r='9'/%3E%3Ccircle cx='82' cy='28' r='9'/%3E%3C/g%3E%3Cg fill='%23fff8e5'%3E%3Crect x='20' y='14' width='60' height='12' rx='6'/%3E%3Ccircle cx='18' cy='12' r='9'/%3E%3Ccircle cx='18' cy='28' r='9'/%3E%3Ccircle cx='82' cy='12' r='9'/%3E%3Ccircle cx='82' cy='28' r='9'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  animation: bone-fall var(--t) linear forwards;
+}
+
+@keyframes bone-fall {
+  from { rotate: var(--r0, 0deg); }
+  to { translate: 0 115vh; rotate: var(--r); }
+}
+
+/* ===== 8. 導覽列：漢堡選單 ===== */
+.nav-toggle {
+  display: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #80796c;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle i {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: #3a2013;
+  transition: top 0.3s, transform 0.3s, opacity 0.2s;
+}
+
+.nav-toggle i:nth-child(1) { top: 15px; }
+.nav-toggle i:nth-child(2) { top: 22px; }
+.nav-toggle i:nth-child(3) { top: 29px; }
+
+.header.open .nav-toggle i:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.header.open .nav-toggle i:nth-child(2) { opacity: 0; }
+.header.open .nav-toggle i:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+/* 小筆電：按鈕縮小，避免擠在一起 */
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .header nav {
+    gap: 12px;
+  }
+
+  .header nav a {
+    min-width: 110px;
+    padding: 5px 14px;
+    font-size: 19px;
+  }
+}
+
+/* 平板與手機：改成漢堡選單 */
+@media (max-width: 1000px) {
+  .header {
+    flex-direction: row;
+    gap: 12px;
+    padding: 12px 4%;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .header nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px 6% 22px;
+    border-radius: 0 0 28px 28px;
+    background: #fbf6e9;
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.13);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -14px;
+    transition:
+      translate 0.35s cubic-bezier(0.3, 1.3, 0.5, 1),
+      opacity 0.25s,
+      visibility 0.35s;
+  }
+
+  .header.open nav {
+    opacity: 1;
+    visibility: visible;
+    translate: 0;
+  }
+
+  .header nav a {
+    min-width: 0;
+    padding: 8px 20px;
+    font-size: 20px;
+  }
+}
+
+/* ===== 9. 滑鼠軌跡 ===== */
+#trail {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-trail);
+  pointer-events: none;
+}
+
+.paw-t {
+  position: fixed;
+  width: 26px;
+  height: 28px;
+  margin: -14px 0 0 -13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cg fill='%23c97b3a'%3E%3Cellipse cx='20' cy='30' rx='10' ry='9'/%3E%3Cellipse cx='7' cy='20' rx='4.5' ry='6' transform='rotate(-20 7 20)'/%3E%3Cellipse cx='16' cy='9' rx='4.5' ry='6.5'/%3E%3Cellipse cx='26' cy='9' rx='4.5' ry='6.5'/%3E%3Cellipse cx='34' cy='20' rx='4.5' ry='6' transform='rotate(20 34 20)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  animation: paw-fade 1.6s ease-out forwards;
+}
+
+@keyframes paw-fade {
+  from { opacity: 0.8; }
+  to { opacity: 0; }
+}
+
+/* ===== 10. 減少動態效果 ===== */
+@media (prefers-reduced-motion: reduce) {
+  .dcard {
+    animation: none;
+  }
+
+  .ph,
+  .zcard,
+  .zflip,
+  .zshade,
+  .header nav,
+  .nav-toggle i {
+    transition: none;
+  }
+
+  .paw-t {
+    display: none;
+  }
+}

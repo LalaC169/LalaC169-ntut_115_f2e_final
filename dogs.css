@@ -1,0 +1,324 @@
+/* =====================================================
+   狗等了｜認識狗狗頁
+   小卡片與放大卡片的樣式在 motion.css
+   目錄
+   1. 頁面基本設定
+   2. 頁面標題
+   3. 資料夾
+   4. 個性篩選按鈕
+   5. 狗狗卡片排列、個性標籤
+   6. 頁碼
+   7. Footer、導覽列與其他
+   8. 平板 1000px 以下
+   9. 小平板與手機 700px 以下
+   10. 手機 440px 以下
+   ===================================================== */
+
+/* ===== 1. 頁面基本設定 ===== */
+.dogs-page {
+  min-height: 1536px;
+}
+
+.dogs-page main {
+  padding-top: 120px;
+}
+
+/* ===== 2. 頁面標題 ===== */
+.dogs-heading {
+  text-align: center;
+  padding: 10px 20px 25px;
+}
+
+.dogs-heading h1 {
+  font-size: 64px;
+  letter-spacing: 8px;
+  margin: 0;
+}
+
+.dogs-heading h1::after {
+  display: none;
+}
+
+.dogs-heading p {
+  font-size: 25px;
+  letter-spacing: 3px;
+  margin: 10px 0 0;
+}
+
+.dogs-heading p::after {
+  content: "";
+  display: block;
+  width: 85px;
+  height: 6px;
+  margin: 15px auto 0;
+  border-radius: 50%;
+  background: var(--orange);
+  transform: rotate(-8deg);
+}
+
+/* ===== 3. 資料夾 ===== */
+.folder {
+  position: relative;
+  top: -80px; /* 正數向下，負數向上 */
+  left: 0; /* 正數向右，負數向左 */
+  display: flex;
+  flex-direction: column;
+  width: 97%;
+  max-width: 1200px;
+  min-height: 1200px;
+  margin: 0 auto;
+  padding: 180px 6% 120px; /* 上方留給「狗狗檔案」與篩選按鈕；下方留給頁碼 */
+  background: url("assets/folder.webp") center / 100% 100% no-repeat;
+}
+
+/* 「狗狗檔案」文字位置 */
+.folder h2 {
+  position: absolute;
+  left: 10%; /* 增加向右，減少向左 */
+  top: 80px; /* 增加向下，減少向上 */
+  margin: 0;
+  font-size: 29px;
+  font-weight: 450;
+  letter-spacing: 3px;
+}
+
+.folder h2 span {
+  font-size: 22px;
+}
+
+/* ===== 4. 個性篩選按鈕 ===== */
+.filters {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 34px;
+}
+
+.filters button {
+  padding: 6px 28px;
+  border: 1px solid #7d7263;
+  border-radius: 30px;
+  background: transparent;
+  font-size: 23px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.filters button[aria-pressed="true"],
+.filters button:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: white;
+}
+
+.filters button:hover {
+  transform: scale(1.04);
+}
+
+/* 手機：「全部」獨自在上排，其他標籤在下排，位置固定 */
+@media (max-width: 700px) {
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: center;
+    gap: 10px 8px;
+  }
+
+  .filters button:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .filters button {
+    padding: 5px 14px;
+    transform: none;
+    white-space: nowrap; /* 「喜歡散步」不要折成兩行 */
+  }
+
+  .filters button:hover {
+    transform: none; /* 手機點擊後會停在 hover 狀態，不要放大 */
+  }
+}
+
+/* ===== 5. 狗狗卡片排列、個性標籤 ===== */
+.dog-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start; /* 篩選後卡片變少，仍從上方排起 */
+  gap: 28px 22px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tags span {
+  padding: 4px 17px;
+  border-radius: 25px;
+  background: #ffdd77;
+  font-size: 17px;
+}
+
+/* ===== 6. 頁碼 ===== */
+/* 固定在資料夾底部，篩選後卡片減少也不會跑掉 */
+.page-bottom {
+  position: absolute;
+  bottom: 50px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 45px;
+  margin: 0;
+}
+
+.page-number {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  font:
+    26px Candy,
+    sans-serif;
+}
+
+.page-bottom small {
+  position: absolute;
+  right: 0;
+  color: #8e816b;
+  font-size: 15px;
+}
+
+/* ===== 7. Footer、導覽列與其他 ===== */
+.dogs-page footer {
+  margin-top: -12px;
+}
+
+.dogs-page nav [aria-current] {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: white;
+  text-decoration: none;
+}
+
+/* 螢幕閱讀器專用文字 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ===== 8. 平板：1000px 以下 ===== */
+@media (max-width: 1000px) {
+  .filters {
+    gap: 10px;
+  }
+
+  .filters button {
+    padding: 5px 20px;
+    font-size: 19px;
+  }
+
+  .tags span {
+    padding: 3px 10px;
+    font-size: 15px;
+  }
+
+  .dogs-heading h1 {
+    font-size: 52px;
+  }
+
+  .dogs-heading p {
+    font-size: 20px;
+  }
+}
+
+/* ===== 9. 小平板與手機：700px 以下 ===== */
+@media (max-width: 700px) {
+  .dogs-page main {
+    padding-top: 150px;
+  }
+
+  .dogs-heading h1 {
+    font-size: 43px;
+  }
+
+  .dogs-heading p {
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+
+  .folder {
+    min-height: 1350px;
+    padding-top: 250px; /* 標籤與狗狗卡片往下，落在資料夾背景框裡 */
+  }
+
+  /* 手機：資料夾標題置中 */
+  .folder h2 {
+    left: 0;
+    right: 0;
+    top: 40px;
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .filters button {
+    padding: 5px 14px;
+    font-size: 16px;
+  }
+
+  .dog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 13px;
+  }
+
+  .page-bottom small {
+    position: static;
+    margin-left: 20px;
+  }
+}
+
+/* ===== 10. 手機：440px 以下 ===== */
+@media (max-width: 440px) {
+  .dogs-heading h1 {
+    font-size: 37px;
+  }
+
+  .dogs-heading p {
+    font-size: 15px;
+  }
+
+  .folder {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+
+  .folder h2 {
+    top: 55px;
+  }
+
+  .filters {
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .dog-grid {
+    grid-template-columns: 1fr;
+  }
+}

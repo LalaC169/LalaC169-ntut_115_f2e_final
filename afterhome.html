@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>回家後｜狗等了</title>
+    <!-- 共用樣式 -->
+    <link href="style.css?v=20261217b" rel="stylesheet" />
+    <link href="motion.css?v=20261217b" rel="stylesheet" />
+    <script src="motion.js?v=20261217b"></script>
+    <link href="afterhome.css?v=20261217b" rel="stylesheet" />
+    <script type="module" src="afterhome.js?v=20261217b"></script>
+  </head>
+  <body class="afterhome-page">
+    <!-- 頂部導覽列 -->
+    <header class="header">
+      <a aria-label="狗等了首頁" class="brand" href="index.html">
+        <img alt="狗等了" src="assets/logo.webp" />
+      </a>
+      <nav aria-label="主選單" id="main-nav">
+        <a href="dogs.html"> 認識狗狗 </a>
+        <a href="volunteer.html"> 我要當志工 </a>
+        <a data-tail="adoption" href="adoption.html"> 領養資訊 </a>
+        <a aria-current="page" href="afterhome.html"> 回家後 </a>
+      </nav>
+      <button aria-controls="main-nav" aria-expanded="false" aria-label="開啟選單" class="nav-toggle" type="button"><i></i><i></i><i></i></button>
+    </header>
+    <!-- 頁面主要內容 -->
+    <main>
+      <section class="ah-head">
+        <h1>回家後</h1>
+        <p>已領養的人可以分享日常、交流照顧經驗；正在考慮領養的人，也能看看真實的相處過程。</p>
+      </section>
+      <section aria-label="貼文牆" class="ah-wall">
+        <div class="ah-bar">
+          <div aria-label="貼文分類" class="ah-tabs" role="group">
+            <button aria-pressed="true" data-t="all" type="button">全部</button>
+            <button aria-pressed="false" data-t="daily" type="button">日常分享</button>
+            <button aria-pressed="false" data-t="ask" type="button">照顧提問</button>
+          </div>
+          <button class="ah-new" id="new-post" type="button">＋ 發表貼文</button>
+        </div>
+        <div class="ah-grid" id="posts"></div>
+        <p class="ah-note">貼文與留言會公開顯示，請不要填寫電話、地址等個人資料。</p>
+      </section>
+    </main>
+    <!-- 頁尾聯絡資訊 -->
+    <footer>
+      <div class="contact-heading" style="background: transparent">
+        <span class="english"> CONTACT </span>
+        <span> 聯絡我們 </span>
+      </div>
+      <img loading="lazy" decoding="async"
+        alt="鑽進洞裡的可愛狗狗"
+        class="footer-dog"
+        src="assets/footer-dog.webp"
+      />
+      <div aria-label="社群聯絡方式" class="socials">
+        <button data-page="Facebook 連結">ⓕ Facebook</button>
+        <button data-page="Instagram 連結">◎ Instagram</button>
+        <button data-page="LINE 連結">LINE</button>
+        <button data-page="Email 地址">✉ Email</button>
+      </div>
+    </footer>
+    <dialog id="post-dialog" aria-labelledby="pd-title">
+      <button aria-label="關閉" class="dialog-close" type="button" data-close>×</button>
+      <form id="post-form">
+        <h2 id="pd-title">發表貼文</h2>
+        <div class="ah-radio"><label><input type="radio" name="type" value="daily" checked> 日常分享</label><label><input type="radio" name="type" value="ask"> 照顧提問</label></div>
+        <label>標題<input name="title" required maxlength="40" placeholder="例如：阿黑到家的第一個月"></label>
+        <label>內容<textarea name="text" required rows="5" maxlength="600" placeholder="寫下生活片段，或描述你遇到的問題"></textarea></label>
+        <label>照片（選填）<input name="img" type="file" accept="image/*"></label>
+        <label>暱稱<input name="author" maxlength="12" placeholder="匿名"></label>
+        <button class="ah-send" type="submit">送出貼文</button>
+      </form>
+    </dialog>
+    <dialog id="view-dialog" aria-labelledby="vd-title">
+      <button aria-label="關閉" class="dialog-close" type="button" data-close>×</button>
+      <div id="view-body"></div>
+    </dialog>
+    <!-- 尚未設定連結的提示視窗 -->
+    <dialog id="notice">
+      <p id="notice-text"></p>
+      <button id="close-notice">知道了</button>
+    </dialog>
+  </body>
+</html>

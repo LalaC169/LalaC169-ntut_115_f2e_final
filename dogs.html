@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>認識狗狗｜狗等了</title>
+    <!-- 共用樣式 -->
+    <link href="style.css?v=20261217b" rel="stylesheet" />
+    <link href="motion.css?v=20261217b" rel="stylesheet" />
+    <script src="motion.js?v=20261217b"></script>
+    <!-- 認識狗狗頁面樣式 -->
+    <link href="dogs.css?v=20261217b" rel="stylesheet" />
+    <!-- 認識狗狗頁面互動 -->
+    <script defer="" src="dogs.js?v=20261217b"></script>
+  </head>
+  <body class="dogs-page">
+    <!-- 頂部導覽列 -->
+    <header class="header">
+      <a aria-label="狗等了首頁" class="brand" href="index.html">
+        <img alt="狗等了" src="assets/logo.webp" />
+      </a>
+      <nav aria-label="主選單" id="main-nav">
+        <a aria-current="page" href="dogs.html"> 認識狗狗 </a>
+        <a href="volunteer.html"> 我要當志工 </a>
+        <a data-tail="adoption" href="adoption.html"> 領養資訊 </a>
+        <a href="afterhome.html"> 回家後 </a>
+      </nav>
+      <button aria-controls="main-nav" aria-expanded="false" aria-label="開啟選單" class="nav-toggle" type="button"><i></i><i></i><i></i></button>
+    </header>
+    <!-- 頁面主要內容 -->
+    <main>
+      <!-- 頁面標題 -->
+      <section class="dogs-heading">
+        <h1>認識狗狗</h1>
+        <p>每一份小檔案，都在等一個家的回應。</p>
+      </section>
+      <!-- 資料夾與狗狗卡片 -->
+      <section aria-label="狗狗檔案" class="folder">
+        <h2>
+          狗狗檔案
+          <span aria-hidden="true"> 🐾 </span>
+        </h2>
+        <!-- 個性篩選按鈕 -->
+        <div aria-label="依個性篩選狗狗" class="filters" role="group">
+          <button aria-pressed="true" data-filter="全部" type="button">
+            全部
+          </button>
+          <button aria-pressed="false" data-filter="親人" type="button">
+            親人
+          </button>
+          <button aria-pressed="false" data-filter="活潑" type="button">
+            活潑
+          </button>
+          <button aria-pressed="false" data-filter="慢熟" type="button">
+            慢熟
+          </button>
+          <button aria-pressed="false" data-filter="喜歡散步" type="button">
+            喜歡散步
+          </button>
+        </div>
+        <!-- 篩選結果提示：提供螢幕閱讀器使用 -->
+        <p aria-live="polite" class="sr-only" id="results"></p>
+        <!-- 狗狗卡片由 dogs.js 產生 -->
+        <div class="dog-grid" id="dog-grid"></div>
+        <!-- 頁碼與備註 -->
+        <div class="page-bottom">
+          <span aria-label="第 1 頁" class="page-number"> 1 </span>
+          <small> </small>
+        </div>
+      </section>
+    </main>
+    <!-- 頁尾聯絡資訊 -->
+    <footer>
+      <div class="contact-heading">
+        <span class="english"> CONTACT </span>
+        <span> 聯絡我們 </span>
+      </div>
+      <img loading="lazy" decoding="async"
+        alt="鑽進洞裡的可愛狗狗"
+        class="footer-dog"
+        src="assets/footer-dog.webp"
+      />
+      <div aria-label="社群聯絡方式" class="socials">
+        <button data-page="Facebook 連結">ⓕ Facebook</button>
+        <button data-page="Instagram 連結">◎ Instagram</button>
+        <button data-page="LINE 連結">LINE</button>
+        <button data-page="Email 地址">✉ Email</button>
+      </div>
+    </footer>
+    <!-- 尚未設定連結的提示視窗 -->
+    <dialog id="notice">
+      <p id="notice-text"></p>
+      <button id="close-notice">知道了</button>
+    </dialog>
+  </body>
+</html>
